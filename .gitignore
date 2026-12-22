@@ -1,0 +1,31 @@
+*.user
+*.suo
+[Bb]in/
+[Oo]bj/
+.idea/
+.vs/
+.vscode/
+packages/
+
+# --- MiMonitor (personalizaciones) ---
+
+# SDK de .NET local (se descarga aparte; ver README)
+.dotnet/
+
+# Salidas de compilación y publicación de MiMonitor
+MiMonitor/publish/
+MiMonitor/dist/
+
+# Notas para Claude Code y ajustes locales
+CLAUDE.md
+.claude/
+
+# Captura de referencia del gadget original (solo uso local)
+MiMonitor/Captura de pantalla *.png
+
+# Python (tools/readme-html.py)
+__pycache__/
+
+# Sistema
+Thumbs.db
+Desktop.ini

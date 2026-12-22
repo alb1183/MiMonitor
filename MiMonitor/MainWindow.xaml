@@ -1,0 +1,124 @@
+<Window x:Class="MiMonitor.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MiMonitor" Width="1180" Height="760" MinWidth="720" MinHeight="420"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Fg}"
+        Icon="app.ico" FontFamily="Segoe UI Variable Text, Segoe UI"
+        Closing="Window_Closing" StateChanged="Window_StateChanged">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1"
+                      CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Border x:Name="Root">
+        <DockPanel>
+            <!-- ============ title bar + toolbar ============ -->
+            <Grid DockPanel.Dock="Top" Height="48" Background="{StaticResource Panel}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- logo -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Border Width="22" Height="22" CornerRadius="6">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#9A8CFF" Offset="0"/>
+                                <GradientStop Color="#6A55E8" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" FontSize="13" Foreground="White"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="MiMonitor" FontSize="14" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- status -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Border x:Name="StatusChip" CornerRadius="11" Padding="10,3" Background="#2E2E38"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="StatusIcon" Text="&#xE9D9;" FontFamily="{StaticResource Icons}" FontSize="12"
+                                       Foreground="{StaticResource FgDim}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                            <TextBlock x:Name="StatusText" Text="Detectando hardware…" FontSize="12"
+                                       Foreground="{StaticResource FgDim}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <Button x:Name="WidgetButton" Click="Widget_Click" WindowChrome.IsHitTestVisibleInChrome="True"
+                            ToolTip="Mostrar u ocultar el widget de escritorio" Margin="0,0,6,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7C4;" FontFamily="{StaticResource Icons}" FontSize="13" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="WidgetButtonText" Text="Widget" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Click="ResetMinMax_Click" WindowChrome.IsHitTestVisibleInChrome="True"
+                            ToolTip="Restablecer mínimos y máximos" Padding="9,8" Margin="0,0,6,0">
+                        <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}" FontSize="14"/>
+                    </Button>
+                    <Button Click="Settings_Click" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Ajustes" Padding="9,8">
+                        <TextBlock Text="&#xE713;" FontFamily="{StaticResource Icons}" FontSize="14"/>
+                    </Button>
+                </StackPanel>
+
+                <!-- caption buttons -->
+                <StackPanel Grid.Column="3" Orientation="Horizontal" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="Minimize_Click"/>
+                    <Button x:Name="MaxButton" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="Maximize_Click"/>
+                    <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- ============ hardware list ============ -->
+            <Border DockPanel.Dock="Left" Width="220" Background="{StaticResource Panel}" Padding="10,6,10,10">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="HARDWARE" Foreground="{StaticResource FgDim}" FontSize="11"
+                               FontWeight="SemiBold" Margin="8,6,0,8"/>
+                    <Border DockPanel.Dock="Bottom" CornerRadius="6" Background="#2A2A33" Padding="10,9" Margin="0,8,0,0">
+                        <DockPanel>
+                            <TextBlock Text="&#xE734;" FontFamily="{StaticResource Icons}" FontSize="13" Foreground="{StaticResource NightGold}"
+                                       VerticalAlignment="Top" Margin="0,1,9,0"/>
+                            <TextBlock x:Name="WidgetHint" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource FgDim}"
+                                       Text="Marca un sensor con la estrella para verlo en el widget."/>
+                        </DockPanel>
+                    </Border>
+                    <ListBox x:Name="HardwareList" Background="Transparent" BorderThickness="0"
+                             ItemContainerStyle="{StaticResource FolderItem}" FontSize="14"
+                             SelectionChanged="HardwareList_SelectionChanged"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Count}" Opacity="0.55" FontSize="12"
+                                               VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                    <TextBlock Text="{Binding Icon}" FontFamily="{StaticResource Icons}" FontSize="14"
+                                               VerticalAlignment="Center" Margin="0,0,10,0" Opacity="0.8"/>
+                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                                               ToolTip="{Binding Name}"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- ============ board ============ -->
+            <DockPanel Margin="24,18,8,0">
+                <StackPanel DockPanel.Dock="Top" Margin="0,0,16,6">
+                    <TextBlock x:Name="BoardTitle" FontSize="22" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                               FontFamily="Segoe UI Variable Display, Segoe UI"/>
+                    <TextBlock x:Name="BoardSubtitle" FontSize="13" Foreground="{StaticResource FgDim}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <ScrollViewer x:Name="BoardScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              Focusable="False">
+                    <StackPanel x:Name="Board" Margin="0,0,14,20"/>
+                </ScrollViewer>
+            </DockPanel>
+        </DockPanel>
+    </Border>
+</Window>

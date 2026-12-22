@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>MiMonitor — README</title><style>
+body{background:#0d1117;color:#e6edf3;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;margin:0}
+.bar{background:#010409;border-bottom:1px solid #30363d;padding:14px 24px;font-size:14px;color:#9198a1}
+.bar b{color:#e6edf3}
+.box{max-width:1012px;margin:24px auto;border:1px solid #30363d;border-radius:6px}
+.box-head{padding:10px 16px;border-bottom:1px solid #30363d;font-size:14px;font-weight:600}
+article{padding:32px 32px 40px}
+h1,h2{border-bottom:1px solid #3d444db3;padding-bottom:.3em}
+h1{font-size:2em;margin:.67em 0}h2{font-size:1.5em;margin-top:24px}h3{font-size:1.25em}
+a{color:#4493f8;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#656c7633;padding:.2em .4em;border-radius:6px;font:85% ui-monospace,SFMono-Regular,Consolas,monospace}
+pre{background:#151b23;padding:16px;border-radius:6px;overflow:auto}pre code{background:none;padding:0;font-size:85%}
+table{border-collapse:collapse;margin:16px 0;display:block;overflow:auto}
+th,td{border:1px solid #3d444d;padding:6px 13px}tr:nth-child(2n){background:#151b23}
+img{max-width:100%;box-sizing:content-box}
+hr{border:0;height:.25em;background:#3d444d;margin:24px 0}
+details{margin:16px 0}summary{cursor:pointer}
+.alert{border-left:.25em solid #4493f8;padding:8px 16px;margin:16px 0}.alert-title{color:#4493f8;font-weight:500;margin:0 0 4px}
+.alert p{margin:4px 0}
+sub{color:#9198a1}
+</style></head>
+<body><div class="bar">Vista previa · así se verá en <b>GitHub</b> (tema oscuro)</div>
+<div class="box"><div class="box-head">📖 README.md</div><article>
+<div align="center">
+<p><img src="img/icon.png" width="80" alt="Icono de MiMonitor"></p>
+<h1 id="mimonitor">MiMonitor</h1>
+<p><strong>Monitor de hardware para Windows con widget de escritorio, en español y con tema oscuro.</strong>
+Temperaturas, cargas, relojes, potencia y ventiladores de tu PC, de un vistazo.</p>
+<p><em>A dark-themed Spanish hardware monitor and desktop widget for Windows, built on LibreHardwareMonitor.</em></p>
+<p><img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&amp;logoColor=white" />
+<img alt=".NET" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&amp;logoColor=white" />
+<img alt="WPF" src="https://img.shields.io/badge/UI-WPF-7C6CF2" />
+<img alt="Idioma" src="https://img.shields.io/badge/idioma-espa%C3%B1ol-CDA869" />
+<img alt="Licencia" src="https://img.shields.io/badge/licencia-MPL--2.0-E8806F" /></p>
+<p><br></p>
+<p><img src="img/preview-main-1.png" width="820" alt="Ventana principal de MiMonitor con los sensores de la tarjeta gráfica"></p>
+</div>
+<hr />
+<h2 id="que-tiene">✨ Qué tiene</h2>
+<ul>
+<li>🌡️ <strong>Todos los sensores de tu PC</strong>: CPU, tarjeta gráfica, memoria, discos, placa base, ventiladores, red y fuente de alimentación.</li>
+<li>📈 <strong>Tarjetas con gráfica</strong>: cada sensor muestra su valor actual, el mínimo, el máximo y su historial reciente.</li>
+<li>🖥️ <strong>Widget de escritorio</strong> que se queda en el fondo (o encima de todo), con dos estilos a elegir.</li>
+<li>⭐ <strong>Elige qué ver</strong>: marca con la estrella los sensores que quieres en el widget y renómbralos a tu gusto.</li>
+<li>🔥 <strong>Avisos de un vistazo</strong>: el valor se pone en coral cuando algo se calienta (≥ 80 °C) o va al límite (≥ 90 %).</li>
+<li>🇪🇸 <strong>Todo en español</strong>, con unidades bien escritas (<code>45,2 °C</code>, <code>3,6 GHz</code>, <code>12,4 MB/s</code>).</li>
+<li>🌙 <strong>Tema oscuro de verdad</strong>: sin ventanas ni menús blancos de Windows.</li>
+<li>🚀 <strong>Ligero</strong>: vive en la bandeja del sistema y puede arrancar con Windows.</li>
+</ul>
+<h2 id="capturas">📸 Capturas</h2>
+<h3 id="widget-de-escritorio">Widget de escritorio</h3>
+<table>
+  <tr>
+    <td align="center"><img src="img/preview-widget.png" width="330" alt="Widget en estilo compacto"></td>
+    <td align="center"><img src="img/preview-widget-cards.png" width="330" alt="Widget en estilo tarjetas"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Compacto</b><br><sub>Una fila por sensor y barra en las cargas</sub></td>
+    <td align="center"><b>Tarjetas</b><br><sub>Número grande y pastillas de color</sub></td>
+  </tr>
+</table>
+
+<h3 id="ventana-principal-y-ajustes">Ventana principal y ajustes</h3>
+<table>
+  <tr>
+    <td align="center" width="62%"><img src="img/preview-main-0.png" alt="Sensores del procesador"></td>
+    <td align="center" width="38%"><img src="img/preview-settings.png" alt="Ventana de ajustes"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Procesador: cargas de cada núcleo con su historial</sub></td>
+    <td align="center"><sub>Ajustes: intervalo, driver, hardware, widget e inicio con Windows</sub></td>
+  </tr>
+</table>
+
+<h2 id="instalacion">📥 Instalación</h2>
+<ol>
+<li>Instala el <strong><a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 Desktop Runtime</a></strong> (x64) si no lo tienes.</li>
+<li>Descarga <code>MiMonitor.exe</code> de la sección <strong>Releases</strong> de este repositorio (o compílalo, ver <em>Compilar</em> más abajo).</li>
+<li>Ábrelo y acepta el aviso de administrador.</li>
+</ol>
+<div class="alert"><p class="alert-title">ⓘ Note</p><p>MiMonitor necesita <strong>permisos de administrador</strong>, igual que LibreHardwareMonitor: sin ellos Windows no deja leer
+los sensores de la CPU, la placa base ni los ventiladores.
+Si tienes instalado <a href="https://pawnio.eu/">PawnIO</a>, MiMonitor lo usa automáticamente como driver.</p></div>
+
+<h2 id="como-se-usa">🖱️ Cómo se usa</h2>
+<table>
+<thead>
+<tr>
+<th>Quiero…</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ver un componente</td>
+<td>Clic en la barra lateral</td>
+</tr>
+<tr>
+<td>Añadir o quitar un sensor del widget</td>
+<td>⭐ en la tarjeta, doble clic o clic derecho</td>
+</tr>
+<tr>
+<td>Ponerlo en grande en el widget</td>
+<td>Clic derecho → <em>Mostrar en grande en el widget</em></td>
+</tr>
+<tr>
+<td>Renombrar un sensor</td>
+<td>Clic derecho en la tarjeta → <em>Renombrar…</em></td>
+</tr>
+<tr>
+<td>Mostrar u ocultar el widget</td>
+<td>Botón <em>Widget</em> de arriba o menú de la bandeja</td>
+</tr>
+<tr>
+<td>Mover el widget</td>
+<td>Arrastrarlo</td>
+</tr>
+<tr>
+<td>Fijarlo encima, cambiar de estilo, salir</td>
+<td>Clic derecho en el widget (o <strong>⋯</strong> en el estilo tarjetas)</td>
+</tr>
+<tr>
+<td>Poner a cero mínimos y máximos</td>
+<td>Botón ⟳ de arriba</td>
+</tr>
+<tr>
+<td>Intervalo, driver, opacidad, inicio con Windows</td>
+<td>⚙ Ajustes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Al cerrar la ventana, MiMonitor sigue en la bandeja (se puede cambiar en Ajustes). Para salir del todo: <em>Salir</em> en la bandeja o en el widget.</li>
+<li>La primera vez, el widget muestra temperatura y carga de la CPU y de la gráfica, la memoria y la temperatura del primer disco.</li>
+</ul>
+<h2 id="donde-guarda-tus-datos">💾 Dónde guarda tus datos</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%LOCALAPPDATA%\MiMonitor\config.json</code></td>
+<td>Sensores del widget, nombres personalizados, posiciones, intervalo y driver</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\MiMonitor\log.txt</code></td>
+<td>Registro breve (arranque y errores)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Iniciar con Windows</em> crea una tarea programada llamada <strong>MiMonitor</strong>: es la única forma de abrir una app de administrador
+al arrancar sin que salte el aviso de UAC (el original hace lo mismo).</p>
+<h2 id="compilar">🛠️ Compilar</h2>
+<p>C# + WPF sobre <strong>.NET 10</strong> (<code>net10.0-windows</code>, x64). La librería <code>LibreHardwareMonitorLib</code> incluye <code>net11.0</code> entre sus
+destinos, así que hace falta el <strong>SDK de .NET 11</strong> (basta con una copia local en <code>.dotnet\</code>, fuera de git):</p>
+<pre><code class="language-powershell"># SDK local (una sola vez)
+.\dotnet-install.ps1 -Channel 11.0 -Quality preview -InstallDir .dotnet -NoPath
+
+$env:DOTNET_ROOT = &quot;$PWD\.dotnet&quot;
+.\.dotnet\dotnet.exe build MiMonitor -c Release -p:Platform=x64
+.\.dotnet\dotnet.exe publish MiMonitor -c Release -p:Platform=x64 -r win-x64 --self-contained false `
+    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o MiMonitor\publish
+</code></pre>
+<p>El ejecutable queda en <code>MiMonitor\publish\MiMonitor.exe</code>. Para regenerar el icono: <code>powershell -File MiMonitor\tools\make-icon.ps1</code>.</p>
+<p><strong>Capturas sin abrir la app:</strong> <code>MiMonitor.exe --preview &lt;carpeta&gt;</code> lee los sensores unos segundos y guarda PNG de la ventana,
+el widget (en los dos estilos) y los ajustes, sin tocar tu <code>config.json</code>. Las de este README salen de
+<code>--preview MiMonitor\docs\img</code>. Sin administrador también funciona (<code>dotnet MiMonitor.dll --preview …</code>), pero faltan sensores.</p>
+<details>
+<summary><b>Estructura del código</b></summary>
+<p><br></p>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Monitor.cs</code></td>
+<td><code>Monitor</code> (abre <code>Computer</code>, lee en un hilo aparte y copia los valores en el hilo de la interfaz), <code>SensorView</code>, <code>HardwareView</code></td>
+</tr>
+<tr>
+<td><code>Format.cs</code></td>
+<td>Nombres en español, iconos, colores por tipo de sensor y formato de valores</td>
+</tr>
+<tr>
+<td><code>MainWindow.xaml(.cs)</code></td>
+<td>Ventana principal: barra lateral y tarjetas</td>
+</tr>
+<tr>
+<td><code>WidgetWindow.cs</code></td>
+<td><code>WidgetController</code> (qué sensores, visibilidad) y la tarjeta de escritorio</td>
+</tr>
+<tr>
+<td><code>Sparkline.cs</code></td>
+<td>Gráfica de historial (90 lecturas)</td>
+</tr>
+<tr>
+<td><code>SettingsWindow.cs</code></td>
+<td>Ajustes y <code>Autostart</code> (tarea programada)</td>
+</tr>
+<tr>
+<td><code>Dialogs.cs</code></td>
+<td><code>Ui</code> (ventanas oscuras, avisos) y <code>PromptWindow</code></td>
+</tr>
+<tr>
+<td><code>Tray.cs</code></td>
+<td>Icono de bandeja con menú WPF oscuro</td>
+</tr>
+<tr>
+<td><code>Preview.cs</code></td>
+<td><code>--preview</code> (capturas)</td>
+</tr>
+<tr>
+<td><code>App.xaml</code></td>
+<td>Paleta, estilos, interruptores y barra de desplazamiento</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details>
+<summary><b>Notas técnicas</b></summary>
+<p><br></p>
+<ul>
+<li><strong>Driver:</strong> <code>HardwareDriver.Kind</code> se fija antes de <code>Computer.Open()</code>. <em>Automático</em> usa PawnIO si está instalado y HAWK si no
+  (el original usa HAWK). Cambiarlo exige reiniciar la app.</li>
+<li>La librería no dice si el driver se abrió: el aviso de la barra superior se basa en si el proceso está elevado y si PawnIO está instalado.</li>
+<li><strong>Red:</strong> solo se muestran los adaptadores físicos (<code>MSFT_NetAdapter.HardwareInterface</code>, como <code>Get-NetAdapter</code>);
+  <code>Win32_NetworkAdapter.PhysicalAdapter</code> no vale porque da por físicos VMware y TAP. Ajustes → <em>Mostrar adaptadores de red virtuales</em>.
+  Los identificadores de la librería llevan cada parte escapada (<code>/nic/%7B…%7D</code>).</li>
+<li><code>config.json</code> admite <code>NaN</code> (posiciones aún sin colocar) con <code>JsonNumberHandling.AllowNamedFloatingPointLiterals</code>.</li>
+<li>Los sensores de datos y transferencia vienen en <strong>bytes</strong> (B, B/s); <em>Connection Speed</em> en bits/s.</li>
+<li>El widget es una ventana WPF con <code>AllowsTransparency</code> y <code>WS_EX_TOOLWINDOW</code> (sin botón ni Alt+Tab); si no está fijado
+  encima, tiene <code>Progman</code> como propietario para seguir visible tras Win+D.</li>
+<li>No pongas un estilo implícito de <code>TextBlock</code> en <code>App.xaml</code>: rompe menús y desplegables.</li>
+<li>Los iconos son glifos de <em>Segoe Fluent Icons</em>.</li>
+</ul>
+</details>
+<details>
+<summary><b>Traer cambios del LibreHardwareMonitor original</b></summary>
+<p><br></p>
+<pre><code class="language-powershell">git fetch upstream
+git merge upstream/master
+</code></pre>
+<p>Todo el código propio está en <code>MiMonitor\</code> y la librería no se modifica, así que no debería haber conflictos;
+si cambia la API de la librería, hay que ajustar <code>Monitor.cs</code>.</p>
+</details>
+<h2 id="creditos-y-licencia">🙏 Créditos y licencia</h2>
+<p>MiMonitor es una interfaz nueva sobre <strong><a href="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor">LibreHardwareMonitor</a></strong>,
+que hace todo el trabajo de leer los sensores. Se usa su librería <code>LibreHardwareMonitorLib</code> sin modificarla; el código propio está en <a href=".."><code>MiMonitor/</code></a>.
+El README del proyecto original está en <a href="../../README.upstream.md"><code>README.upstream.md</code></a>.</p>
+<p>Distribuido bajo la licencia <strong><a href="../../LICENSE">MPL-2.0</a></strong>, la misma que el proyecto original.</p>
+</article></div></body></html>
